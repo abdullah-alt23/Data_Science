@@ -1,0 +1,120 @@
+##Get docker all docker command with documentation
+docker
+##List all images 
+docker images
+##Add images
+docker pull images_name(from dockerhub)
+##Docker create and run container
+docker run image_name
+docker run -it image_name (running container interactive means running container its terminal in our system,its isolated from our system)
+##Docker run container as detach(runs in background)
+docker run -d image_name
+##List all container 
+docker ps -a
+##List all running container
+docker ps
+##run existing container
+docker start container_name or container_id
+##stop existing container
+docker stop container_name or container_id
+##remove image
+docker rmi image_name or image_id(we have to delete if any container exist from this image)
+##remove container
+docker rm cont_name or cont_id
+##without specifying anything will pull latest image,if we want to specify we have to mention it
+docker pull mysql(latest)
+docker pull mysql:8.0
+##Set password in mysql as my-secret-pw with container name some-mysql 
+docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw mysql
+##Port binding
+docker run -host_port:container image_name(publishes a container's port to the host machine, making the application inside the container accessible from outside Docker.If we connect host_post to a container,we cant use in  another container)
+##to find Debugging app crashes, checking server requests, and seeing application print statements.
+docker logs container_id or container_name
+##exec->allows you to run a new command inside a Docker container that is already running
+docker exec -it container_name or container_id /bin/bash
+##lists all the container networks that the Docker daemon knows about on your host or cluster
+docker network ls
+##create new network 
+docker network create network-name
+##delete network 
+docker network rm network_name
+##we can run container using \ 
+docker run -d \
+-p27017:27017 \
+-- name mongo \
+--nework mongo-network \
+-e MONGO_INITDB_ROOT_USERNAME=admin \
+-e MONGO_INITDB_ROOT_PASSWORD=secretpassword
+##Can run docker using file(.yaml)
+version:"3.8"
+services:
+	mongo:
+		image:
+			mongo
+		ports:
+			-27017:27017
+		enviroment:
+			MONGO_INITDB_ROOT_USERNAME: admin
+			MONGO_INITDB_ROOT_PASSWORD: secretpassword
+	mongo-express:
+		image:
+			mongo-express
+		ports:
+			-8081:88081
+		enviroment:
+			ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+			ME_CONFIG_MONGODB_ADMINPASSWORD:  qwerty
+##To run yaml 
+docker compose -f fileName.yaml up -d
+##to stops and fully removes the containers, networks, and configurations created by docker compose up
+docker compose -f fileName.yaml down 
+##Dockerizing is the process of packing, deploying, and running an application using Docker containers.In dockerfile,it has all rules of how we can make docker image and container will make application code.
+##Dockerzing means application code->image->container
+##Dockerfile
+FROM <image> - this specifies the base image that the build will extend.
+FROM python:3.13
+WORKDIR <path> - this instruction specifies the "working directory" or the path in the image where files will be copied and commands will be executed.
+WORKDIR /usr/local/app
+COPY <host-path> <image-path> - this instruction tells the builder to copy files from the host and put them into the container image.
+COPY requirements.txt ./
+RUN <command> - this instruction tells the builder to run the specified command.
+RUN pip install --no-cache-dir -r requirements.txt
+ENV <name> <value> - this instruction sets an environment variable that a running container will use.
+ENV MONGO_DB_USERNAME=admin \
+          MONGO_DB_PWD=qwerty
+EXPOSE <port-number> - this instruction sets configuration on the image that indicates a port the image would like to expose.
+EXPOSE 8080
+USER <user-or-uid> - this instruction sets the default user for all subsequent instructions.
+USER app
+CMD ["<command>", "<arg1>"] - this instruction sets the default command a container using this image will run.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+##Run dockerfile
+docker build -t image_name:version .
+##Publishing docker images
+dockerhub->repository->create a repository->login docker via terminal
+##To push docker project in repository
+docker push image_name
+##run container with volume
+docker run -u container_name
+##connect docker volumne with host machine
+docker run -u host_path:container_path(like ubuntu) container_name
+##to initialize in docker compose
+service:
+	volumes:
+	 - host_path:container_path
+##see the list of volume
+docker volumne ls
+##create custome volumne
+docker volumne create vol_name
+##remvoe volumne
+docker volumne rm vol_name
+##attach volumne with container
+docker run -v volumne_name:container_path
+##annoymous volumne
+docker run -v container_path
+##delete unused annoymous volumne
+docker volumne prune
+
+
+
+

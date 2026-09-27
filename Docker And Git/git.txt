@@ -1,0 +1,82 @@
+##Initialize git
+git init
+##show current stages of working directory
+git status
+##add email and name
+git config --global user.name "Name"
+git config --global user.email "Email address"
+##working directory->Git can see your files but does not track or backup changes here by default and staging area->Git actively tracks and prepares these files for the next snapshot.
+##turning working directory to staging area
+git add .(add all file)
+git add firename.txt
+##captures a snapshot of your project's currently staged changes and saves it permanently to the repository's version history
+git commit -m "Add login validation logic"
+git commit -am "Fix typo in navigation menu"(skip staging tracked files only/If you only modified files that Git already tracks, you can skip git add by combining the -a (all) and -m (message) flags)
+git commit --amend -m "Corrected commit message"(If you made a typo in your last commit message or forgot to include a change, you can overwrite it:)
+##check all commit
+git log
+git log --oneline(check all commit with less space)
+##staging area to working directory
+git restore --stage filename.txt
+##.gitignore file is a plain text file that tells Git which files and directories to ignore when tracking changes in a project.Suppose we create .env file and we want to ignore.We can simply write inside in .gitignore
+.env
+##git dont add empty directory.to make empty directory in git.create file name .gitkeep inside that directory/folder
+##Git branching is a powerful feature that allows you to diverge from the main line of development to work on new features, bug fixes, or experiments safely without messing up the stable code.
+##see list of branch
+git branch
+##create a branch
+git branch branch_name
+##switch a branch 
+git switch branch _name
+##create and switch branch
+git switch -c branch_name
+##merging branch b to branch 1
+git merge branch_a branch_b(must to switch branch_a)
+##delete branch
+git branch -d branch_name
+##A Git merge conflict is an event that occurs when Git is unable to automatically combine code changes from two different branches.
+When a conflict happens, Git pauses the merge and modifies the affected files by inserting specific conflict markers. These markers clearly isolate the competing changes:
+<<<<<<< HEAD
+This is the code on your current branch (e.g., main).
+=======
+This is the incoming code from the branch you are trying to merge.
+>>>>>>> feature-branch
+##<<<<<<< HEAD: Marks the beginning of the conflicting changes on your active branch.=======: The divider line separating your changes from the incoming changes.>>>>>>> branch-name: Marks the end of the conflicting incoming changes.
+Resolving a conflict is a straightforward step-by-step process:
+Locate the files: Run git status in your terminal to see a list of all unmerged files.
+Open and edit: Open the conflicted files in a text editor or an IDE (like VS Code, which has built-in visual buttons to instantly accept one version over the other).
+Clean up the code: Manually edit the file to look exactly how you want it. You must delete the conflict markers (<<<<<<<, =======, >>>>>>>) before saving.
+Stage and commit: Once the files are fixed, stage them using git add <filename> and finalize the merge by running git commit. 
+##Git stashing is a built-in feature that allows you to temporarily save your uncommitted changes (both staged and unstaged) so you can work on something else, without having to create a messy "work-in-progress" commit.
+git stash(will store our commit temporary)
+##bring all git commit
+git stash pop
+##list stash
+git stash list
+##git tag is used to create permanent bookmarks in your repository's history.
+Annotated Tags (Recommended for Releases): These are stored as full objects in the Git database. They contain the author's name, email, date, and a custom message. They can also be GPG-signed for security verification.
+# Create an annotated tag (includes a message)
+git tag -a v1.0.0 -m "Release version 1.0.0"
+Lightweight Tags: These act purely as private bookmarks. They are just a pointer to a specific commit hash, storing no extra metadata. 
+# Create a lightweight tag
+git tag v1.0.0
+##git rebase is a command used to integrate changes from one branch into another by moving the "base" of your current branch to a new starting point. Instead of combining branches with a messy "merge commit," rebasing rewrites your project history to create a clean, completely straight line of commits.
+##First  run rebase from secondary branch
+git rebase main
+##Then merge it from main branch
+git merge secondary_branch
+##add public repo in your system 
+git clone http_url
+##gets nickname(default origin) and fetch and push url
+git remote -v
+##change branch
+git branch -M new_branch_name
+##Named git default name 
+git config --global init.defaultBranch branch_name
+##When you are working on a project with a team, other developers will upload their code to a shared remote repository (like GitHub).Running git pull fetches those updates and automatically merges them directly into your current local files. Under the hood, it combines two actions:
+git fetch (Downloads the data)
+git merge (Integrates it into your workspace)
+##The git push command uploads your local repository commits to a remote repository.
+git push origin main
+
+
